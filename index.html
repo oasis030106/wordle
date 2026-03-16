@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wordle 小程序</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <p class="eyebrow">WORD PUZZLE</p>
+        <h1>Wordle 小程序</h1>
+        <p class="intro">
+          猜出 5 个字母的英文单词。你有 6 次机会，颜色会提示你每个字母是否正确。
+        </p>
+
+        <div class="legend" aria-label="颜色说明">
+          <div class="legend-item">
+            <span class="legend-box correct"></span>
+            <span>绿色：字母和位置都正确</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-box present"></span>
+            <span>黄色：字母存在，但位置不对</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-box absent"></span>
+            <span>灰色：单词里没有这个字母</span>
+          </div>
+        </div>
+
+        <div class="status-wrap">
+          <p id="status" class="status" aria-live="polite"></p>
+          <button id="restartButton" class="restart-button" type="button">
+            再来一局
+          </button>
+        </div>
+      </section>
+
+      <section class="board-wrap">
+        <div id="board" class="board" aria-label="游戏棋盘"></div>
+      </section>
+    </main>
+
+    <script src="./dictionary.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>

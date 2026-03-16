@@ -1,0 +1,245 @@
+:root {
+  --bg: #f5efe2;
+  --panel: rgba(255, 250, 240, 0.78);
+  --text: #1f2a1f;
+  --muted: #5d675d;
+  --correct: #6aaa64;
+  --present: #c9b458;
+  --absent: #787c7e;
+  --empty: #d7d2c8;
+  --tile-text: #ffffff;
+  --shadow: 0 24px 60px rgba(70, 54, 24, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 40%),
+    linear-gradient(135deg, #f6f0df 0%, #f0e0b7 45%, #d9e7d0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.app {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(280px, 1fr);
+  gap: 28px;
+}
+
+.panel,
+.board-wrap {
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  padding: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.26em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.intro {
+  margin: 16px 0 0;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.legend {
+  margin-top: 28px;
+  display: grid;
+  gap: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.legend-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  flex: 0 0 auto;
+}
+
+.status-wrap {
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.status {
+  min-height: 48px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.66);
+  line-height: 1.5;
+}
+
+.restart-button {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 20px;
+  background: #203321;
+  color: #fffdf8;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.restart-button:hover,
+.restart-button:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(32, 51, 33, 0.25);
+}
+
+.board-wrap {
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board {
+  width: min(100%, 420px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(48px, 72px));
+  justify-content: center;
+  gap: 12px;
+}
+
+.tile {
+  aspect-ratio: 1;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 0 0 1px rgba(121, 124, 126, 0.14);
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+  caret-color: transparent;
+  outline: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.tile:focus {
+  transform: translateY(-1px);
+  border-color: #203321;
+}
+
+.tile.filled {
+  border-color: var(--empty);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.tile.correct,
+.legend-box.correct {
+  background: var(--correct);
+}
+
+.tile.present,
+.legend-box.present {
+  background: var(--present);
+}
+
+.tile.absent,
+.legend-box.absent {
+  background: var(--absent);
+}
+
+.tile.correct,
+.tile.present,
+.tile.absent {
+  color: var(--tile-text);
+  border-color: transparent;
+}
+
+.tile.locked {
+  cursor: default;
+}
+
+.tile.shake {
+  animation: shake-row 0.35s ease-in-out;
+}
+
+@keyframes shake-row {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-6px);
+  }
+
+  40% {
+    transform: translateX(6px);
+  }
+
+  60% {
+    transform: translateX(-5px);
+  }
+
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@media (max-width: 860px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .panel,
+  .board-wrap {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 14px;
+  }
+
+  .board {
+    gap: 8px;
+    grid-template-columns: repeat(5, minmax(44px, 1fr));
+  }
+
+  .tile {
+    border-radius: 14px;
+    font-size: 1.35rem;
+  }
+}
